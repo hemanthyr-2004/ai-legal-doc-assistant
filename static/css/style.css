@@ -1,0 +1,387 @@
+/* --- 1. THEME COLOR VARIABLES --- */
+/* This is the default (Light Mode) palette */
+:root {
+    --background-color: #f7f7f7;
+    --text-primary: #2c3e50;
+    --text-secondary: #555;
+    --container-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --accent-color: #007AFF;
+    --pre-bg: #f8f9fa;
+    --pre-border: #e9ecef;
+    --pre-text: #34495e;
+    --shadow-color: rgba(0,0,0,0.08);
+    --cta-bg: #1A1A1A;
+    --cta-text: #ffffff;
+}
+
+/* When the body has the .dark-mode class, this palette is used */
+body.dark-mode {
+    --background-color: #0A0A0A;
+    --text-primary: #EAEAEA;
+    --text-secondary: #A1A1A1;
+    --container-bg: #1A1A1A; 
+    --border-color: #333333;
+    --pre-bg: #2a2a2a;
+    --pre-border: #444;
+    --pre-text: #EAEAEA;
+    --shadow-color: rgba(0,0,0,0.5);
+    --cta-bg: #ffffff;
+    --cta-text: #0A0A0A;
+}
+
+
+/* --- 2. GENERAL STYLES --- */
+body {
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* --- 3. LANDING PAGE & HEADER --- */
+.landing-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.sign-in-btn {
+    background-color: var(--container-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sign-in-btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* --- THEME TOGGLE BUTTON --- */
+.theme-toggle-btn {
+    background: var(--container-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s;
+}
+.theme-toggle-btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+
+/* --- HERO SECTION --- */
+.hero {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 1rem auto;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+}
+
+.step {
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    width: 120px;
+}
+
+.step span { font-size: 1.5rem; }
+
+.cta-btn {
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.cta-btn:hover { transform: scale(1.05); }
+
+
+/* --- AUTHENTICATION MODAL --- */
+.auth-modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-container {
+    background-color: var(--container-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    background: none; border: none;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.auth-container h1 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.auth-container h2 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.auth-container input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-container button:hover { background-color: #0056b3; }
+.auth-container p { color: var(--text-secondary); margin-top: 1.5rem; }
+.auth-container a { color: var(--accent-color); text-decoration: none; font-weight: 500; }
+.auth-container a:hover { text-decoration: underline; }
+
+
+/* --- 4. DASHBOARD --- */
+#dashboard {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--background-color);
+    padding: 2rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-size: 16px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto 1rem auto;
+    padding: 0 2rem;
+}
+
+#dashboard section {
+    max-width: 800px;
+    margin: 1rem auto;
+    padding: 2rem;
+    background-color: var(--container-bg);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+#dashboard h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+#dashboard pre {
+    background-color: var(--pre-bg);
+    border: 1px solid var(--pre-border);
+    border-radius: 6px;
+    padding: 1rem;
+    line-height: 1.7;
+    font-size: 16px;
+    color: var(--pre-text);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#dashboard input, #dashboard select, #dashboard button, #dashboard label {
+    font-size: 16px;
+}
+
+#dashboard button {
+    padding: 10px 15px;
+    margin-top: 10px;
+}
+/* Add this to style.css to align the header buttons */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* This adds a nice space between the buttons */
+}
+/* --- Signature Pad Styles --- */
+
+/* The main container for the signature feature */
+#signature-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #333; /* Adds a separator line */
+}
+
+/* The box where the user will draw their signature */
+#signature-pad {
+    border: 1px dashed #555; /* A dashed border to show the drawing area */
+    background-color: #f4f4f4; /* A light background so the black signature is visible */
+    border-radius: 8px;
+    cursor: crosshair;
+}
+
+/* Spacing for the buttons */
+#signature-section div {
+    margin-top: 1rem;
+}
+
+/* Style for the Save and Clear buttons */
+#clear-signature-btn,
+#save-signature-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    cursor: pointer;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+#clear-signature-btn {
+    background-color: #333;
+    color: #fff;
+}
+
+#save-signature-btn {
+    background-color: #fff;
+    color: #111;
+}
+
+/* Style for the status message (e.g., "Saving...") */
+#signature-status {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    height: 1em; /* Prevents layout shift */
+    color: #28a745; /* Green color for success */
+    font-weight: bold;
+}
+
+/* Add this to your style.css file */
+
+.button-loading::after {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    border-top-color: #007bff; /* Or your theme color */
+    animation: spin 1s ease-in-out infinite;
+    margin-left: 10px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

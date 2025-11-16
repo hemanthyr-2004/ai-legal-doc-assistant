@@ -1,0 +1,30 @@
+# Django and REST Framework
+Django>=4.2
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+
+# Core ML & Transformers Libraries
+torch
+transformers
+sentencepiece
+accelerate
+datasets
+
+# Document Processing & Generation
+PyPDF2
+python-docx
+pdf2image
+reportlab
+
+# Summarization, Simplification & OCR
+spacy==3.7.2
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1.tar.gz#egg=en_core_web_sm
+pytesseract
+tqdm
+
+# Translation Libraries
+indic-nlp-library
+sacremoses
+indic_transliteration
+sacrebleu

@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalEase - AI Legal Assistant</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+
+</head>
+<body>
+
+    <div class="landing-page">
+        <header>
+            <div class="logo">LegalEase</div>
+            <nav>
+                <button id="theme-toggle-header" class="theme-toggle-btn">🌙</button>
+                <button class="sign-in-btn">Sign In</button>
+            </nav>
+        </header>
+
+        <main class="hero">
+            <div class="hero-badge">✨ AI-Powered Legal Assistant</div>
+            <h1>Empower Your Legal Workflow with AI</h1>
+            <p>Upload your legal documents to instantly summarize complex texts, simplify jargon, generate new clauses, and translate content into any language</p>
+            <div class="steps">
+                <div class="step">
+                    <span>⬆️</span>
+                    <p>Upload</p>
+                </div>
+                <div class="step">
+                    <span>📝</span>
+                    <p>Summarize</p>
+                </div>
+                <div class="step">
+                    <span>💡</span>
+                    <p>Simplify</p>
+                </div>
+                <div class="step">
+                    <span>✍️ </span> 
+                    <p>Generate Clause</p>
+                </div>
+                <div class="step">
+                    <span>🗣️</span> 
+                    <p>Translate</p>
+                </div>
+            </div>
+            <button class="cta-btn">Get Started Free</button>
+        </main>
+    </div>
+
+    <div class="auth-modal-overlay" id="auth-modal-overlay" style="display:none;">
+        <div class="auth-container" id="auth-container">
+            <button class="close-btn">&times;</button>
+            <h1>LegalEase</h1>
+            
+            <div id="login-form">
+                <h2>Login</h2>
+                <input type="text" id="login-username" placeholder="Username">
+                <input type="password" id="login-password" placeholder="Password">
+                <button>Login</button>
+                <p>Don't have an account? <a href="#">Sign up</a></p>
+            </div>
+
+            <div id="signup-form" style="display:none;">
+                <h2>Sign Up</h2>
+                <input type="text" id="signup-username" placeholder="Username">
+                <input type="password" id="signup-password" placeholder="Password">
+                <button>Sign Up</button>
+                <p>Already have an account? <a href="#">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="dashboard" style="display:none;">
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+            <div class="header-buttons">
+                <button class="logout-btn">Logout</button>
+                <button id="theme-toggle-dashboard" class="theme-toggle-btn">🌙</button>
+            </div>
+        </div>
+        
+        <section>
+            <h2>Summarize & Simplify Document</h2>
+            <input type="file" id="uploadFile">
+            <button id="upload-btn">Process Document</button>
+            <div id="summaryContainer">
+                <pre id="summaryOutput"></pre>
+                <div id="pdfLinkContainer"></div>
+            </div>
+        </section>
+
+        <section id="signature-section" style="display:none;">
+            <h2>Apply Your Signature</h2>
+            <div class="signature-pad-container">
+                <canvas id="signature-pad" width=400 height=200></canvas>
+            </div>
+            <div>
+                <button id="clear-signature-btn">Clear</button>
+                <button id="save-signature-btn">Save Signature</button>
+                <button id="download-signed-btn" style="display:none;">Download Signed Document</button>
+            </div>
+            <p id="signature-status"></p>
+        </section>
+
+        <section id="history-container"></section>
+
+        <section>
+            <h2>Generate Legal Clause</h2>
+            <p>Enter a clause type and details to generate a formal clause.</p>
+            
+            <div>
+                <label for="template">Contract Type:</label>
+                <input type="text" id="template" placeholder="e.g., Rental Agreement, NDA">
+            </div>
+            <div>
+                <label for="clauseType">Clause Type (Optional):</label>
+                <input type="text" id="clauseType" placeholder="e.g., Confidentiality, Term, Payment">
+            </div>
+
+            <div>
+                <label for="clauseDetails">Clause Instruction:</label>
+                <input type="text" id="clauseDetails" placeholder="e.g., monthly rent of 15000 rupees">
+            </div>
+
+            <button id="generate-clause-btn">Generate Clause</button>
+            <button id="download-btn" style="display:none;">Download Clause (.txt)</button>
+            
+            <pre id="generatedOutput"></pre>
+        </section>
+        
+        <section>
+            <h2>Translate</h2>
+            <select id="language">
+                <option value="en">English (en)</option>
+                <option value="kn">Kannada (kn)</option>
+            </select>
+            <button id="translate-summary-btn">Translate Summary</button>
+            <button id="translate-clause-btn">Translate Clause</button>
+            <button id="download-translated-btn" style="display:none;">Download Translated PDF</button>
+        </section>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
